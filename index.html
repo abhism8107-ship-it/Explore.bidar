@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Bidar</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="website">
+
+    <header class="header">
+      <h2>Explore Bidar</h2>
+      <p>Discover the Heritage of Karnataka</p>
+    </header>
+
+    <nav class="navbar">
+      <nav class="navbar">
+
+  <button id="menuToggle">☰ Menu</button>
+
+  <div id="navLinks">
+
+    <a href="#home">Home</a>
+    <a href="#destinations">Destinations</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#packages">Packages</a>
+    <a href="#hotels">Hotels</a>
+    <a href="#account">Login</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#booking">Booking</a>
+    <a href="#contactForm">Contact</a>
+
+  </div>
+      </nav>
+    </nav>
+
+    
+      
+<section id="home" class="hero">
+  <div class="hero-content">
+    <span class="hero-tag">THE HISTORICAL CITY OF KARNATAKA</span>
+
+    <h1>Welcome to Bidar</h1>
+
+    <p>
+      Discover the timeless beauty, royal heritage,
+      ancient monuments and vibrant culture of Bidar.
+    </p>
+
+    <a href="#destinations" class="btn">
+      Explore Destinations <span>→</span>
+    </a>
+  </div>
+</section>
+      
+    </section>
+
+    <section id="destinations">
+      <h2>Popular Destinations</h2>
+      <div id="destinationList"></div>
+    </section>
+
+    <section id="gallery">
+      <h2>Tourism Gallery</h2>
+      <div id="galleryList"></div>
+    </section>
+
+    <section id="hotels">
+      <h2>Hotels in Bidar</h2>
+      <div id="hotelList"></div>
+    </section>
+    
+<section id="packages">
+  <h2>Explore Tour Packages</h2>
+  <div id="packageList"></div>
+</section>
+    
+
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <p>Explore Bidar Tourism</p>
+    </section>
+
+<section id="dashboard" class="dashboard-section">
+
+  <div class="dashboard-heading">
+    <span class="dashboard-label">EXPLORE BIDAR • USER PANEL</span>
+    <h2>My Dashboard</h2>
+    <p>Manage your tourism activities in one place.</p>
+  </div>
+
+  <div class="dashboard-banner">
+    <div>
+      <p>WELCOME TO EXPLORE BIDAR</p>
+      <h2>Hello, <span id="dashboardName">Guest</span>!</h2>
+      <p>Your journey through Bidar starts here.</p>
+      <a href="#destinations" class="dash-explore">
+        Explore Destinations →
+      </a>
+    </div>
+    <div class="dash-icon">🏰</div>
+  </div>
+
+  <div class="account-box">
+    <div class="profile-circle">👤</div>
+    <div class="profile-info">
+      <h3 id="dashboardName">Guest</h3>
+      <p id="dashboardEmail">Not logged in</p>
+      <span id="dashboardStatus">Guest Account</span>
+    </div>
+    <button id="logoutBtn" class="logout-btn">Logout</button>
+  </div>
+
+  <div class="dashboard-stats">
+    <div class="stat-card">
+      <span>📍</span>
+      <h3 class="stat-number">20</h3>
+      <p>Tourist Places</p>
+    </div>
+    <div class="stat-card">
+      <span>🧳</span>
+      <h3 class="stat-number">4</h3>
+      <p>Tour Packages</p>
+    </div>
+    <div class="stat-card">
+      <span>📝</span>
+      <h3 class="stat-number">0</h3>
+      <p>My Enquiries</p>
+    </div>
+  </div>
+
+  <div class="dashboard-panel">
+    <h3>Quick Access</h3>
+    <div class="quick-links">
+      <a href="#destinations">📍 Destinations</a>
+      <a href="#gallery">🖼️ Tourism Gallery</a>
+      <a href="#packages">🧳 Tour Packages</a>
+      <a href="#booking">📝 Booking Enquiry</a>
+      <a href="#hotels">🏨 Hotels</a>
+      <a href="#contact">☎️ Contact Us</a>
+    </div>
+  </div>
+
+  <div class="dashboard-panel activity-panel">
+    <h3>Recent Activity</h3>
+    <div class="activity-item">
+      <span>🌟</span>
+      <div>
+        <strong>Welcome to Explore Bidar</strong>
+        <p>Discover the heritage of Bidar district.</p>
+      </div>
+    </div>
+    <div class="activity-item">
+      <span>🏰</span>
+      <div>
+        <strong>Explore historical places</strong>
+        <p>Visit Bidar Fort and other attractions.</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+    
+  <div class="account-box">
+    <h3 id="dashboardName">Welcome!</h3>
+    <p id="dashboardEmail">Please login first.</p>
+    <p id="dashboardStatus">Status: Guest</p>
+    <button id="logoutBtn">Logout</button>
+  </div>
+</section>
+    <section id="booking">
+  <h2>Booking Enquiry</h2>
+
+  <div class="account-box">
+    <input id="bookingName" placeholder="Your Name">
+    <input id="bookingPhone" type="tel" placeholder="Phone Number">
+
+    <select id="bookingPlace">
+      <option value="">Select Destination</option>
+      <option>Bidar Fort</option>
+      <option>Nanak Jhira Sahib</option>
+      <option>Basavakalyan Fort</option>
+      <option>Bidar Heritage Tour</option>
+    </select>
+
+    <input id="bookingDate" type="date">
+    <textarea id="bookingMessage" placeholder="Your message"></textarea>
+
+    <button id="bookingBtn">Submit Enquiry</button>
+    <p id="bookingResult"></p>
+  </div>
+    </section>
+    <section id="contactForm">
+  <h2>Contact Explore Bidar</h2>
+
+  <div class="account-box">
+    <input id="contactName" placeholder="Your Name">
+    <input id="contactEmail" type="email" placeholder="Your Email">
+    <textarea id="contactMessage" placeholder="Write your message"></textarea>
+
+    <button id="sendContact">Send Message</button>
+    <p id="contactResult"></p>
+  </div>
+    </section>
+    <footer>
+      <section id="account">
+  <h2>User Account</h2>
+  <div class="account-box">
+    <h3>Welcome to Explore Bidar</h3>
+    <p>Login or create a demo account.</p>
+
+    <input type="text" id="userName" placeholder="Enter your name">
+    <input type="email" id="userEmail" placeholder="Enter your email">
+    <input type="password" id="userPassword" placeholder="Enter a demo password">
+
+    <button id="signupBtn">Sign Up</button>
+    <button id="loginBtn">Login</button>
+
+    <p id="accountMessage"></p>
+  </div>
+      </section>
+      <p>© 2026 Explore Bidar Tourism</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+<footer class="footer">
+  <h3>Explore Bidar</h3>
+  <p>Discover the history, culture and beauty of Bidar district.</p>
+  <p>© 2026 Explore Bidar. All rights reserved.</p>
+</footer>
+<button id="backToTop">↑ Back to Top</button>
+</body>
+</html>

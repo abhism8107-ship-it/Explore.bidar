@@ -1,0 +1,2233 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7f6;
+  color: #26332d;
+}
+
+.header {
+  background: #123c32;
+  color: white;
+  text-align: center;
+  padding: 25px 10px;
+}
+
+.header h2 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.navbar {
+  background: #205c48;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 15px;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.navbar a:hover {
+  color: #ffd166;
+}
+
+.hero {
+  
+  min-height: 400px;
+  background-color: #123c32;
+  background-image:
+    linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.55)),
+    url("https://s7ap1.scene7.com/is/image/incredibleindia/bidar-fort-bidar-1-attr-hero?qlt=82&ts=1726719091243")
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: white;
+  text-align: center;
+  padding: 100px 15px;
+  }
+    
+
+.hero h1 {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  margin-bottom: 25px;
+}
+
+.btn {
+  display: inline-block;
+  background: #e6a23c;
+  color: #172d25;
+  padding: 13px 22px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+section {
+  padding: 35px 18px;
+  text-align: center;
+}
+
+section h2 {
+  color: #164b3a;
+  margin-bottom: 25px;
+}
+
+#destinationList,
+#galleryList,
+#hotelList {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+footer {
+  background: #123c32;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+@media(max-width: 600px) {
+  .navbar {
+    gap: 12px;
+  }
+
+  .hero h1 {
+    font-size: 29px;
+  }
+}
+
+.btn {
+  background: #e6a23c;
+  color: #173c30 !important;
+  padding: 14px 22px;
+  border-radius: 8px;
+  display: inline-block;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: white;
+}
+
+section {
+  padding: 35px 18px;
+  text-align: center;
+}
+
+section h2 {
+  color: #164b3a;
+  margin-bottom: 25px;
+}
+
+footer {
+  background: #123c32;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+/* DESTINATION CARD DESIGN */
+
+#destinationList {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.place-card {
+  background: white;
+  padding: 22px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.10);
+  text-align: left;
+  border: 1px solid #e5e5e5;
+}
+
+.place-card h3 {
+  color: #164b3a;
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.place-card p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.place-card a {
+  display: inline-block;
+  background: #205c48;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 7px;
+  text-decoration: none;
+  margin-top: 12px;
+}
+
+.place-card a:hover {
+  background: #123c32;
+}
+
+@media(max-width:600px) {
+  #destinationList {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* TOURISM PHOTO GALLERY */
+
+#galleryList {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.gallery-card {
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px #00000018;
+  padding-bottom: 15px;
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-card h3 {
+  color: #164b3a;
+  padding: 15px 10px 5px;
+}
+
+.gallery-card a {
+  color: #087b55;
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  #galleryList {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* DESTINATION DETAILS */
+
+.details-btn {
+  background: #205c48;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 7px;
+  margin-top: 12px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.details-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+.details-box {
+  background: white;
+  width: 100%;
+  max-width: 450px;
+  padding: 25px;
+  border-radius: 15px;
+  position: relative;
+}
+
+.details-box h2 {
+  color: #164b3a;
+  margin-bottom: 18px;
+}
+
+.details-box p {
+  margin: 14px 0;
+  line-height: 1.6;
+}
+
+.close-btn {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: #c0392b;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+}
+
+.map-btn {
+  display: inline-block;
+  background: #205c48;
+  color: white;
+  padding: 12px;
+  border-radius: 7px;
+  text-decoration: none;
+  margin-top: 15px;
+}
+
+/* TOUR PACKAGES */
+
+#packageList {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+#packageList .place-card {
+  border-top: 5px solid #205c48;
+}
+
+#packageList button {
+  cursor: pointer;
+}
+.account-box {
+  max-width: 400px;
+  margin: auto;
+  padding: 25px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #0002;
+}
+
+.account-box input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.account-box button {
+  padding: 12px 20px;
+  margin: 8px 4px;
+  background: #205c48;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+#dashboard .account-box {
+  max-width: 400px;
+  margin: auto;
+  padding: 25px;
+  background: white;
+  border-radius: 12px;
+}
+#booking .account-box {
+  max-width: 450px;
+  margin: auto;
+}
+
+#booking input,
+#booking select,
+#booking textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+#booking textarea {
+  min-height: 100px;
+}
+#contactForm .account-box {
+  max-width: 450px;
+  margin: auto;
+}
+
+#contactForm input,
+#contactForm textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+#contactForm textarea {
+  min-height: 100px;
+}
+#menuToggle {
+  display: none;
+  background: #123c32;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  font-size: 18px;
+  border-radius: 5px;
+}
+
+#navLinks {
+  display: none;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+#navLinks.show {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    display: block;
+    text-align: center;
+  }
+
+  #menuToggle {
+    display: inline-block;
+  }
+
+  #navLinks {
+    display: none;
+    flex-direction: column;
+    padding-top: 15px;
+  }
+
+  #navLinks.show {
+    display: flex;
+  }
+#navLinks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 0;
+}
+
+#navLinks a {
+  display: block;
+  padding: 10px 20px;
+  text-decoration: none;
+  font-size: 18px;
+  background: #205c48;
+  color: white;
+  border-radius: 8px;
+  width: 85%;
+  text-align: center;
+}
+
+#navLinks a:hover {
+  background: #e6a23c;
+  color: #123c32;
+}
+  #navLinks {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0;
+}
+
+#navLinks.show {
+  display: flex;
+}
+
+#navLinks a {
+  display: block;
+  width: 85%;
+  padding: 15px;
+  margin: 5px 0;
+  text-align: center;
+  background: #205c48;
+  color: white;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 18px;
+}
+  /* EXPLORE BIDAR MENU DESIGN */
+
+#navLinks.show {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 20px 0;
+}
+
+#navLinks a {
+  display: block;
+  width: 85%;
+  padding: 13px;
+  margin: 0;
+  background: #123c32;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 10px;
+  font-size: 17px;
+}
+
+#navLinks a:hover {
+  background: #e6a23c;
+  color: #123c32;
+}
+  
+/* BIDAR TOURISM GALLERY */
+
+#galleryList {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.gallery-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px #0002;
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-placeholder {
+  height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #dcebe4;
+  font-size: 50px;
+}
+
+.gallery-info {
+  padding: 15px;
+}
+
+.gallery-info h3 {
+  color: #164b3a;
+  margin-bottom: 10px;
+}
+
+.gallery-info p {
+  margin-bottom: 12px;
+}
+
+.gallery-info a {
+  display: inline-block;
+  background: #205c48;
+  color: white;
+  padding: 10px 15px;
+  text-decoration: none;
+  border-radius: 6px;
+}
+  
+/* ANIMATED USER DASHBOARD */
+
+.dashboard-section {
+  padding: 35px 18px;
+  background: #f0f5f2;
+  font-family: Arial, sans-serif;
+}
+
+.dashboard-heading {
+  text-align: left;
+  max-width: 1000px;
+  margin: auto auto 25px;
+  animation: dashSlide 0.7s ease;
+}
+
+.dashboard-label {
+  color: #d18b27;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.dashboard-heading h2 {
+  font-size: 30px;
+  margin: 10px 0;
+}
+
+. dashboard-banner 
+background:
+linear-gradient(90deg, rgba(18,60,50,0.85), rgba(18,60,50,0.35)),
+url("https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Bidar_Fort%2C_Bidar%2C_Karnataka.jpg/960px-Bidar_Fort%2C_Bidar%2C_Karnataka.jpg");
+
+background-size: cover;
+background-position: center;
+.dashboard-banner h2 {
+  font-size: 27px;
+  margin: 12px 0;
+}
+
+.dash-icon {
+  font-size: 65px;
+  animation: castleFloat 3s ease-in-out infinite;
+}
+
+.dash-explore {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 12px 17px;
+  background: #e6a23c;
+  color: #123c32;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.account-box {
+  max-width: 1000px;
+  margin: auto auto 22px;
+  padding: 20px;
+  border-radius: 15px;
+  background: white;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 4px 15px #0001;
+}
+
+.profile-circle {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: #dcebe4;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+}
+
+.profile-info {
+  flex: 1;
+  text-align: left;
+}
+
+.profile-info p {
+  margin: 6px 0;
+  color: #68766f;
+}
+
+#dashboardStatus {
+  color: #168451;
+  font-size: 13px;
+}
+
+.logout-btn {
+  border: none;
+  border-radius: 7px;
+  padding: 10px 13px;
+  background: #b83232;
+  color: white;
+}
+
+.dashboard-stats {
+  max-width: 1000px;
+  margin: auto auto 22px;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+}
+
+.stat-card {
+  background: white;
+  padding: 18px 8px;
+  border-radius: 13px;
+  text-align: center;
+  box-shadow: 0 4px 12px #0001;
+  animation: dashSlide 1s ease;
+}
+
+.stat-card span {
+  font-size: 28px;
+}
+
+.stat-card h3 {
+  font-size: 25px;
+  color: #205c48;
+  margin: 10px 0 5px;
+}
+
+.stat-card p {
+  font-size: 12px;
+}
+
+.dashboard-panel {
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 22px;
+  border-radius: 15px;
+  background: white;
+  box-shadow: 0 4px 12px #0001;
+}
+
+.dashboard-panel h3 {
+  color: #164b3a;
+  margin-bottom: 18px;
+}
+
+.quick-links {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+}
+
+.quick-links a {
+  padding: 15px 10px;
+  background: #edf5f0;
+  border-radius: 9px;
+  color: #164b3a;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.quick-links a:hover {
+  background: #205c48;
+  color: white;
+  transform: translateY(-4px);
+}
+
+.activity-item {
+  display: flex;
+  gap: 13px;
+  padding: 14px 0;
+  border-bottom: 1px solid #e5e5e5;
+  text-align: left;
+}
+
+activity-item span {
+  font-size: 25px;
+}
+
+.activity-item p {
+  margin-top: 6px;
+  color: #68766f;
+  font-size: 13px;
+}
+
+@keyframes dashSlide {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes castleFloat {
+  0%,100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@media(max-width:600px) {
+  .dashboard-stats {
+    grid-template-columns: repeat(3,1fr);
+  }
+
+  .dashboard-banner {
+    padding: 20px;
+  }
+
+  .dashboard-banner h2 {
+    font-size: 21px;
+  }
+
+  .dash-icon {
+    font-size: 42px;
+  }
+
+  .quick-links {
+    grid-template-columns: 1fr;
+  }
+
+  .account-box {
+    flex-wrap: wrap;
+  }
+}
+
+/* =================================
+   EXPLORE BIDAR - DESIGN UPGRADE
+================================= */
+
+:root {
+  --primary: #075e54;
+  --secondary: #d69b42;
+  --dark: #17352f;
+  --light: #f7f8f4;
+  --white: #ffffff;
+}
+
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  background: var(--light);
+  color: var(--dark);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Navigation */
+
+nav, header {
+  background: var(--primary);
+  color: white;
+}
+
+nav a, header a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+nav a:hover, header a:hover {
+  color: var(--secondary);
+}
+
+/* Headings */
+
+h1, h2, h3 {
+  color: var(--dark);
+  font-weight: 700;
+}
+
+/* Buttons */
+
+button, .btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 12px 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+button:hover, .btn:hover {
+  background: #d69b42;
+  color: #17352f;
+  transform: translateY(-2px);
+}
+
+/* Destination cards */
+
+.destination-card,
+.card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.destination-card:hover,
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.14);
+}
+
+.destination-card img,
+.card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+/* Gallery */
+
+.gallery img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.gallery img:hover {
+  transform: scale(1.03);
+}
+
+/* Sections */
+
+section {
+  padding: 35px 18px;
+}
+
+/* Search */
+
+input, select, textarea {
+  border: 1px solid #d9dfdc;
+  border-radius: 9px;
+  padding: 12px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--secondary);
+  border-color: var(--primary);
+}
+
+/* Footer */
+
+footer {
+  background: #17352f;
+  color: white;
+  padding: 25px 15px;
+  text-align: center;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 600px) {
+  section {
+    padding: 25px 12px;
+  }
+
+  .destination-card img,
+  .card img {
+    height: 180px;
+  }
+
+  h1 {
+    font-size: 27px;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+
+  button, .btn {
+    padding: 11px 15px;
+  }
+}
+
+/* ===== PREMIUM DESTINATION FILTERS ===== */
+
+.filters {
+  display: grid !important;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 13px;
+  width: calc(100% - 30px);
+  max-width: 1050px;
+  margin: 25px auto 35px !important;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e7ece8;
+  border-radius: 20px;
+  box-shadow: 0 8px 28px rgba(20, 60, 45, 0.08);
+  box-sizing: border-box;
+}
+
+.filters::before {
+  content: "FIND YOUR DESTINATION";
+  grid-column: 1 / -1;
+  color: #075e54;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  padding: 0 2px 3px;
+}
+
+.filters #searchInput,
+.filters #talukFilter,
+.filters #categoryFilter {
+  width: 100% !important;
+  min-width: 0;
+  height: 55px;
+  padding: 0 15px;
+  background-color: #f7faf8;
+  color: #183d32;
+  border: 1.5px solid #e0e9e3;
+  border-radius: 12px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+  transition: all 0.25s ease;
+}
+
+.filters #searchInput::placeholder {
+  color: #89978f;
+}
+
+.filters #talukFilter,
+.filters #categoryFilter {
+  cursor: pointer;
+}
+
+.filters #searchInput:focus,
+.filters #talukFilter:focus,
+.filters #categoryFilter:focus {
+  background: #ffffff;
+  border-color: #087b68;
+  box-shadow: 0 0 0 4px rgba(8, 123, 104, 0.10);
+}
+
+/* Mobile design */
+
+@media (max-width: 700px) {
+  .filters {
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+    padding: 15px;
+    margin: 20px auto 28px !important;
+    border-radius: 17px;
+  }
+
+  .filters #searchInput {
+    grid-column: 1 / -1;
+  }
+
+  .filters #talukFilter,
+  .filters #categoryFilter {
+    font-size: 13px;
+    padding: 0 9px;
+  }
+}
+
+/* Very small screens */
+
+@media (max-width: 360px) {
+  .filters {
+    grid-template-columns: 1fr;
+  }
+
+  .filters #searchInput {
+    grid-column: auto;
+  }
+}
+
+/* ===== PREMIUM DESTINATION CARDS ===== */
+
+.destination-card,
+.destination-card.card {
+  background: #ffffff;
+  border: 1px solid #e7eee9;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 6px 22px rgba(20, 60, 45, 0.08);
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease;
+  margin-bottom: 22px;
+}
+
+.destination-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(20, 60, 45, 0.15);
+}
+
+.destination-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+}
+
+.destination-card h3 {
+  color: #075e54;
+  font-size: 22px;
+  margin: 17px 18px 8px;
+}
+
+.destination-card p {
+  color: #65736c;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 8px 18px 16px;
+}
+
+.destination-card button {
+  margin: 0 18px 20px;
+  background: #075e54;
+  color: white;
+  border-radius: 10px;
+  padding: 11px 20px;
+}
+
+.destination-card button:hover {
+  background: #d69b42;
+  color: #17352f;
+}
+
+/* Mobile cards */
+
+@media(max-width:600px) {
+  .destination-card img {
+    height: 195px;
+  }
+
+  .destination-card h3 {
+    font-size: 20px;
+  }
+}
+
+/* ===== EXPLORE BIDAR PREMIUM NAVBAR ===== */
+
+nav {
+  background: #075e54 !important;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+nav a {
+  color: #ffffff !important;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 12px;
+  border-radius: 8px;
+  transition: 0.3s ease;
+}
+
+nav a:hover {
+  background: #d69b42;
+  color: #17352f !important;
+}
+
+nav a.active {
+  background: rgba(255,255,255,0.16);
+}
+
+nav button {
+  border-radius: 9px;
+  background: #d69b42;
+  color: #17352f;
+  font-weight: 700;
+}
+
+@media(max-width:600px) {
+  nav {
+    padding: 12px 10px;
+    gap: 7px;
+  }
+
+  nav a {
+    font-size: 12px;
+    padding: 8px 9px;
+  }
+}
+ 
+/* EXPLORE BIDAR HERO SECTION */
+
+.hero {
+  min-height: 520px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 55px 20px;
+  box-sizing: border-box;
+
+  background:
+    linear-gradient(
+      rgba(0, 0, 0, 0.48),
+      rgba(0, 0, 0, 0.65)
+    ),
+    url("https://s7ap1.scene7.com/is/image/incredibleindia/bidar-fort-bidar-1-attr-hero?qlt=82&ts=1726719091243")
+    center/cover no-repeat;
+}
+
+.hero-content {
+  max-width: 700px;
+  color: white;
+}
+
+.hero-tag {
+  color: #ffd477;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.hero h1 {
+  color: white;
+  font-size: clamp(38px, 8vw, 65px);
+  margin: 22px 0 15px;
+  font-weight: 800;
+}
+
+.hero p {
+  color: white;
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.hero .btn {
+  display: inline-block;
+  background: #d6a437;
+  color: #171717;
+  padding: 15px 27px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.hero .btn:hover {
+  background: #f3c65b;
+  transform: translateY(-3px);
+}
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 460px;
+    padding: 40px 18px;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
+
+  .hero-tag {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+}
+
+/* PREMIUM EXPLORE BIDAR HEADER */
+
+.header {
+  background: linear-gradient(135deg, #103d32, #08745c);
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+}
+
+.header h2 {
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.header p {
+  color: #f5d48b;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+/* NAVIGATION BAR */
+
+.navbar {
+  background: #123c32;
+  padding: 14px 10px;
+  text-align: center;
+}
+
+#navLinks a {
+  color: white;
+  font-weight: 600;
+  padding: 10px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+#navLinks a:hover {
+  background: #d6a437;
+  color: #17352f;
+}
+
+#menuToggle {
+  background: #d6a437;
+  color: #17352f;
+  font-weight: bold;
+  border-radius: 8px;
+}
+
+@media(max-width:600px) {
+  .header h2 {
+    font-size: 25px;
+  }
+
+  .header p {
+    font-size: 13px;
+  }
+}
+ 
+/* PREMIUM TOURIST DESTINATION CARDS */
+
+#destinationList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 1100px;
+  margin: 25px auto;
+}
+
+.destination-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.10);
+  transition: 0.3s;
+}
+
+.destination-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.destination-card h3 {
+  color: #075e54;
+  font-size: 17px;
+  padding: 12px;
+}
+
+.destination-card p {
+  padding: 0 12px;
+  color: #65736c;
+  font-size: 13px;
+}
+
+.destination-card button {
+  margin: 12px;
+  background: #d6a437;
+  color: #17352f;
+  border-radius: 8px;
+}
+
+.destination-card:hover {
+  transform: translateY(-5px);
+}
+
+@media(max-width:600px) {
+  #destinationList {
+    grid-template-columns: 1fr;
+  }
+
+  .destination-card img {
+    height: 210px;
+  }
+}
+ 
+/* PREMIUM BIDAR TOURISM GALLERY */
+
+#galleryList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 1100px;
+  margin: 25px auto;
+}
+
+.gallery-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.10);
+  transition: 0.3s ease;
+  padding-bottom: 15px;
+}
+
+.gallery-card:hover {
+  transform: translateY(-5px);
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-card h3 {
+  color: #075e54;
+  font-size: 17px;
+  padding: 12px;
+}
+
+.gallery-card a {
+  display: inline-block;
+  background: #d6a437;
+  color: #17352f;
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+@media(max-width:600px) {
+  #galleryList {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-card img {
+    height: 220px;
+  }
+}
+ 
+/* PREMIUM HOTEL SECTION */
+
+#hotelList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 1100px;
+  margin: 25px auto;
+}
+
+#hotelList .place-card {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.10);
+  border-top: 4px solid #d6a437;
+  transition: 0.3s;
+}
+
+#hotelList .place-card:hover {
+  transform: translateY(-5px);
+}
+
+#hotelList h3 {
+  color: #075e54;
+  font-size: 19px;
+}
+
+#hotelList p {
+  color: #65736c;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+#hotelList a,
+#hotelList button {
+  display: inline-block;
+  background: #075e54;
+  color: white;
+  padding: 11px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  margin-top: 12px;
+}
+
+@media(max-width:600px) {
+  #hotelList {
+    grid-template-columns: 1fr;
+  }
+}
+  
+/* PREMIUM TOUR PACKAGE DESIGN */
+
+#packageList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 1100px;
+  margin: 25px auto;
+}
+
+#packageList .place-card {
+  background: white;
+  padding: 23px;
+  border-radius: 17px;
+  border: 1px solid #e8eee9;
+  border-top: 5px solid #d6a437;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.09);
+  transition: 0.3s;
+}
+
+#packageList .place-card:hover {
+  transform: translateY(-5px);
+}
+
+#packageList h3 {
+  color: #075e54;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+#packageList p {
+  color: #65736c;
+  line-height: 1.7;
+}
+
+#packageList button {
+  background: #075e54;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 9px;
+  margin-top: 15px;
+}
+
+@media(max-width:600px) {
+  #packageList {
+    grid-template-columns: 1fr;
+  }
+}
+ 
+/* PREMIUM EXPLORE BIDAR DASHBOARD */
+
+.dashboard-section {
+  background: #f1f6f3;
+  padding: 35px 15px;
+}
+
+.dashboard-heading {
+  max-width: 1000px;
+  margin: 0 auto 25px;
+  text-align: left;
+}
+
+.dashboard-heading h2 {
+  color: #075e54;
+  font-size: 30px;
+}
+
+.dashboard-banner {
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 30px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #075e54, #123c32);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 8px 25px #0002;
+}
+
+.dashboard-banner h2,
+.dashboard-banner p {
+  color: white;
+}
+
+.dashboard-banner h2 {
+  font-size: 28px;
+  margin: 12px 0;
+}
+
+.dashboard-banner .dash-icon {
+  font-size: 65px;
+}
+
+.dash-explore {
+  background: #d6a437;
+  color: #17352f;
+  padding: 13px 18px;
+  border-radius: 9px;
+  display: inline-block;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.dashboard-stats {
+  max-width: 1000px;
+  margin: 25px auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.stat-card {
+  background: white;
+  padding: 22px 10px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 4px 15px #0001;
+}
+
+.stat-card span {
+  font-size: 30px;
+}
+
+.stat-card h3 {
+  color: #075e54;
+  font-size: 25px;
+}
+
+.dashboard-panel {
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 23px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px #0001;
+}
+
+.dashboard-panel h3 {
+  color: #075e54;
+}
+
+@media(max-width:600px) {
+  .dashboard-banner {
+    padding: 22px;
+  }
+
+  .dashboard-banner h2 {
+    font-size: 22px;
+  }
+
+  .dashboard-banner .dash-icon {
+    font-size: 42px;
+  }
+
+  .dashboard-stats {
+    gap: 8px;
+  }
+
+  .stat-card {
+    padding: 15px 5px;
+  }
+
+  .stat-card p {
+    font-size: 11px;
+  }
+}
+  
+/* PREMIUM BOOKING FORM */
+
+#booking {
+  background: #f1f6f3;
+  padding: 40px 15px;
+}
+
+#booking h2 {
+  color: #075e54;
+  font-size: 27px;
+}
+
+#booking .account-box {
+  max-width: 520px;
+  display: block;
+  padding: 25px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+#booking input,
+#booking select,
+#booking textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border: 1px solid #dce5df;
+  border-radius: 10px;
+  font-size: 15px;
+  background: #f9fbf9;
+}
+
+#booking textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+#booking button {
+  width: 100%;
+  background: #075e54;
+  color: white;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+#booking button:hover {
+  background: #d6a437;
+  color: #17352f;
+}
+
+#bookingResult {
+  margin-top: 15px;
+  color: #075e54;
+  font-weight: bold;
+}
+
+@media(max-width:600px) {
+  #booking .account-box {
+    padding: 18px;
+  }
+}
+  
+/* CONTACT FORM DESIGN */
+
+#contactForm {
+  background: #f1f6f3;
+  padding: 40px 15px;
+}
+
+#contactForm h2 {
+  color: #075e54;
+  font-size: 27px;
+  text-align: center;
+}
+
+#contactForm .account-box {
+  display: block;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 24px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0,0,0,.08);
+}
+
+#contactForm input,
+#contactForm textarea {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border: 1px solid #dce5df;
+  border-radius: 10px;
+  font-size: 15px;
+  background: #f9fbf9;
+  box-sizing: border-box;
+}
+
+#contactForm textarea {
+  min-height: 120px;
+}
+
+#contactForm button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px;
+  background: #075e54;
+  color: white;
+  border: none;
+  border-radius: 10px;
+}
+
+#contactForm button:hover {
+  background: #d6a437;
+  color: #17352f;
+}
+
+@media (max-width: 600px) {
+  #contactForm .account-box {
+    padding: 18px;
+  }
+}
+  
+/* PREMIUM DESTINATION CARDS */
+
+.place-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 20px;
+  margin: 12px;
+  box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.place-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.14);
+}
+
+.place-card h3 {
+  color: #075e54;
+  margin-bottom: 12px;
+}
+
+.place-card p {
+  color: #52635b;
+  line-height: 1.6;
+}
+
+.place-card button,
+.place-card .details-btn {
+  background: #075e54;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 18px;
+  margin-top: 12px;
+  cursor: pointer;
+}
+
+.place-card button:hover {
+  background: #d6a437;
+  color: #17352f;
+}
+
+@media (max-width: 600px) {
+  .place-card {
+    margin: 10px 5px;
+    padding: 17px;
+  }
+}
+  /* PREMIUM GALLERY DESIGN */
+
+.gallery-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+  transition: transform 0.3s ease;
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-info {
+  padding: 15px;
+}
+
+.gallery-info h3 {
+  color: #123c32;
+  margin-bottom: 8px;
+}
+
+.gallery-info p {
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.gallery-info a {
+  display: inline-block;
+  background: #123c32;
+  color: white;
+  padding: 9px 15px;
+  border-radius: 7px;
+  text-decoration: none;
+}
+  /* DESTINATION CARD DESIGN */
+
+.place-card {
+  background: #ffffff;
+  border-radius: 15px;
+  padding: 18px;
+  margin: 12px 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.10);
+  border: 1px solid #e5eae7;
+}
+
+.place-card h3 {
+  color: #123c32;
+  margin-bottom: 10px;
+}
+
+.place-card p {
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.details-btn {
+  background: #123c32;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+  /* MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+  .website {
+    width: 100%;
+    padding: 10px;
+  }
+
+  .filters {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .filters input,
+  .filters select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+  }
+
+  #destinationList,
+  #galleryList,
+  #hotelList,
+  #packageList {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .gallery-card img {
+    height: 200px;
+  }
+}
+  /* GOOGLE MAPS LINK DESIGN */
+
+#detailsContent a {
+  display: inline-block;
+  background: #123c32;
+  color: white;
+  padding: 12px 18px;
+  margin-top: 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+#detailsContent a:hover {
+  background: #1b604e;
+}
+
+.details-btn {
+  cursor: pointer;
+  font-size: 15px;
+}
+  /* HOTEL CARD DESIGN */
+
+#hotelList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+#hotelList .place-card {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+}
+
+#hotelList h3 {
+  color: #123c32;
+  margin-bottom: 12px;
+}
+
+#hotelList a {
+  display: inline-block;
+  background: #123c32;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+  /* TOUR PACKAGE DESIGN */
+
+#packageList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+#packageList .place-card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  border-top: 4px solid #c69b45;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+}
+
+#packageList h3 {
+  color: #123c32;
+  margin-bottom: 12px;
+}
+
+.package-enquiry {
+  background: #123c32;
+  color: white;
+  border: none;
+  padding: 11px 18px;
+  border-radius: 8px;
+  margin-top: 12px;
+  cursor: pointer;
+}
+  /* PREMIUM HEADER DESIGN */
+
+.header {
+  background: linear-gradient(135deg, #123c32, #246b52);
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+}
+
+.header h2 {
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.header p {
+  font-size: 15px;
+  margin-top: 10px;
+  color: #e4eee8;
+}
+
+.navbar {
+  background: #0c2d25;
+  padding: 15px;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  padding: 10px;
+  font-weight: bold;
+}
+  /* EXPLORE BIDAR FOOTER */
+
+.footer {
+  background: #123c32;
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+  margin-top: 30px;
+}
+
+.footer h3 {
+  margin-bottom: 10px;
+}
+
+.footer p {
+  color: #dce9e2;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.footer a {
+  color: #e8c46a;
+  text-decoration: none;
+  margin: 0 8px;
+}
+ #backToTop {
+  position: fixed;
+  bottom: 20px;
+  right: 15px;
+  background: #123c32;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 25px;
+  font-size: 15px;
+  cursor: pointer;
+  z-index: 999;
+ } 
+  /* SEARCH BOX DESIGN */
+
+#searchInput {
+  width: 100%;
+  padding: 14px;
+  border: 2px solid #d5e2dc;
+  border-radius: 10px;
+  font-size: 16px;
+  outline: none;
+  margin-bottom: 10px;
+}
+
+#searchInput:focus {
+  border-color: #246b52;
+  box-shadow: 0 0 6px rgba(36,107,82,0.25);
+}
+
+#talukFilter,
+#categoryFilter {
+  width: 100%;
+  padding: 13px;
+  border: 2px solid #d5e2dc;
+  border-radius: 10px;
+  background: white;
+  font-size: 15px;
+}
+  /* DASHBOARD DESIGN */
+
+#dashboard {
+  background: #ffffff;
+  padding: 22px;
+  margin: 20px 0;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.10);
+}
+
+#dashboard h2 {
+  color: #123c32;
+  margin-bottom: 15px;
+}
+
+#dashboard p {
+  margin: 10px 0;
+  color: #52635a;
+}
+
+#logoutBtn {
+  background: #123c32;
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+}
+  /* BOOKING FORM DESIGN */
+
+#booking {
+  background: white;
+  padding: 22px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.10);
+  margin: 20px 0;
+}
+
+#booking h2 {
+  color: #123c32;
+  margin-bottom: 15px;
+}
+
+#booking input,
+#booking select,
+#booking textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border: 1px solid #ccd8d1;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+#bookingBtn {
+  background: #123c32;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+  /* CONTACT FORM DESIGN */
+
+#contact {
+  background: white;
+  padding: 22px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.10);
+  margin: 20px 0;
+}
+
+#contact h2 {
+  color: #123c32;
+  margin-bottom: 15px;
+}
+
+#contact input,
+#contact textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border: 1px solid #ccd8d1;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+#sendContact {
+  background: #123c32;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+  /* MOBILE NAVIGATION */
+
+@media (max-width: 600px) {
+  .navbar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  #navLinks {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    text-align: center;
+    gap: 12px;
+  }
+
+  #navLinks.show {
+    display: flex;
+  }
+
+  #menuToggle {
+    display: block;
+    background: #246b52;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+  }
+}
+  /* IMAGE LOADING DESIGN */
+
+.gallery-card img,
+.place-card img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  background: #e8eee9;
+  border-radius: 10px;
+}
+
+.gallery-card img {
+  height: 220px;
+}
+
+.place-card img {
+  max-height: 250px;
+}
