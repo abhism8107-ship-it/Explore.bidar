@@ -1,4 +1,11 @@
 
+import {
+  signup,
+  login,
+  logout,
+  observeAuth
+} from "./firebase.js";
+
 (function () {
   // =====================================
   // EXPLORE BIDAR - COMPLETE JAVASCRIPT
@@ -625,9 +632,90 @@ filterBox.appendChild(searchBtn);
     });
   }
 
+  // 11. FIREBASE SIGNUP AND LOGIN
+
+  const signupBtn = document.getElementById("signupBtn");
+  const loginBtn = document.getElementById("loginBtn");
+  const accountMessage = document.getElementById("accountMessage");
+
+  if (signupBtn) {
+    signupBtn.addEventListener("click", async function () {
+      const name = document.getElementById("userName").value.trim();
+      const email = document.getElementById("userEmail").value.trim();
+      const password = document.getElementById("userPassword").value;
+
+      if (!name || !email || !password) {
+        accountMessage.textContent = "Please fill all fields.";
+        return;
+      }
+
+      try {
+        await signup(name, email, password);
+        accountMessage.textContent = "Account created successfully!";
+      } catch (error) {
+        accountMessage.textContent = error.message;
+      }
+    });
+  }
+
+  if (loginBtn) {
+    loginBtn.addEventListener("click", async function () {
+      const email = document.getElementById("userEmail").value.trim();
+      const password = document.getElementById("userPassword").value;
+
+      try {
+        await login(email, password);
+        accountMessage.textContent = "Login successful!";
+      } catch (error) {
+        accountMessage.textContent = error.message;
+      }
+    });
+  }
+
+  // 12. FIREBASE AUTHENTICATION STATUS
+
+  observeAuth(function (user) {
+    const nameElements = document.querySelectorAll("#dashboardName");
+    const emailElement = document.getElementById("dashboardEmail");
+    const statusElement = document.getElementById("dashboardStatus");
+
+    nameElements.forEach(function (element) {
+      element.textContent = user
+        ? (user.displayName || "User")
+        : "Guest";
+    });
+
+    if (emailElement) {
+      emailElement.textContent = user
+        ? user.email
+        : "Not logged in";
+    }
+
+    if (statusElement) {
+      statusElement.textContent = user
+        ? "Status: Logged in"
+        : "Guest Account";
+    }
+  });
+
+  // 13. FIREBASE LOGOUT
+
+  const logoutBtn = document.getElementById("logoutBtn");
+
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", async function () {
+      try {
+        await logout();
+        alert("Logged out successfully!");
+      } catch (error) {
+        alert(error.message);
+      }
+    });
+  }
 
 
-  // 11. CONTACT FORM
+
+  // 14. CONTACT FORM
 
   const sendContact =
     document.getElementById("sendContact");
@@ -661,7 +749,7 @@ filterBox.appendChild(searchBtn);
     });
   }
 
-  // 12. MOBILE MENU
+  // 15. MOBILE MENU
   const menuToggle =
     document.getElementById("menuToggle");
 
@@ -682,7 +770,7 @@ filterBox.appendChild(searchBtn);
     });
   }
 
-  // 13. BACK TO TOP
+  // 16. BACK TO TOP
   const backToTop =
     document.getElementById("backToTop");
 
