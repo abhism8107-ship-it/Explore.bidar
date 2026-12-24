@@ -19,7 +19,6 @@ const firebaseConfig = {
   appId: "1:311222365755:web:e3bda792a9c603e4cf761e",
   measurementId: "G-46M5DB6DNF"
 };
-
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
