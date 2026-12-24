@@ -1,5 +1,6 @@
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
 import {
   getAuth,
   createUserWithEmailAndPassword,
@@ -9,9 +10,8 @@ import {
   updateProfile
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
-// Replace these values with your Firebase Web App configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyBProuHwv1deBTA6RbOoK0YOnLN7__rlN0",
+  apiKey: "YOUR_ACTUAL_API_KEY",
   authDomain: "bidar-explore.firebaseapp.com",
   projectId: "bidar-explore",
   storageBucket: "bidar-explore.firebasestorage.app",
@@ -19,11 +19,11 @@ const firebaseConfig = {
   appId: "1:311222365755:web:e3bda792a9c603e4cf761e",
   measurementId: "G-46M5DB6DNF"
 };
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-// Customer signup
-async function signup(name, email, password) {
+export async function signup(name, email, password) {
   const result = await createUserWithEmailAndPassword(
     auth, email, password
   );
@@ -35,8 +35,7 @@ async function signup(name, email, password) {
   return result.user;
 }
 
-// Login (customer or admin)
-async function login(email, password) {
+export async function login(email, password) {
   const result = await signInWithEmailAndPassword(
     auth, email, password
   );
@@ -50,22 +49,10 @@ async function login(email, password) {
   };
 }
 
-// Logout
-function logout() {
+export function logout() {
   return signOut(auth);
 }
 
-// Listen for login status
-function observeAuth(callback) {
+export function observeAuth(callback) {
   return onAuthStateChanged(auth, callback);
 }
-
-// Make functions available to the website
-window.ExploreAuth = {
-  signup,
-  login,
-  logout,
-  observeAuth
-};
-
-console.log("ExploreBidar Firebase initialized");
