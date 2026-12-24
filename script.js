@@ -625,168 +625,9 @@ filterBox.appendChild(searchBtn);
     });
   }
 
-  // 11. DEMO SIGNUP AND LOGIN
 
-  let demoAccount = null;
 
-  const signupBtn =
-    document.getElementById("signupBtn");
-
-  const loginBtn =
-    document.getElementById("loginBtn");
-
-  const accountMessage =
-    document.getElementById("accountMessage");
-
-  if (signupBtn && loginBtn && accountMessage) {
-
-    signupBtn.addEventListener("click", function() {
-
-      const name =
-        document.getElementById("userName")?.value.trim();
-
-      const email =
-        document.getElementById("userEmail")?.value.trim();
-
-      const password =
-        document.getElementById("userPassword")?.value;
-
-      if (!name || !email || !password) {
-        accountMessage.textContent =
-          "Please fill in all fields.";
-        return;
-      }
-
-      demoAccount = {
-        name: name,
-        email: email,
-        password: password
-      };
-
-      accountMessage.textContent =
-        "Demo account created! Now you can login.";
-    });
-
-    loginBtn.addEventListener("click", function() {
-
-      const email =
-        document.getElementById("userEmail")?.value.trim();
-
-      const password =
-        document.getElementById("userPassword")?.value;
-
-      if (
-        demoAccount &&
-        email === demoAccount.email &&
-        password === demoAccount.password
-      ) {
-
-        accountMessage.textContent =
-          "Welcome, " + demoAccount.name + "!";
-
-        const dashboardName =
-          document.getElementById("dashboardName");
-
-        const dashboardEmail =
-          document.getElementById("dashboardEmail");
-
-        const dashboardStatus =
-          document.getElementById("dashboardStatus");
-
-        if (dashboardName) {
-          dashboardName.textContent =
-            "Welcome, " + demoAccount.name;
-        }
-
-        if (dashboardEmail) {
-          dashboardEmail.textContent = demoAccount.email;
-        }
-
-        if (dashboardStatus) {
-          dashboardStatus.textContent = "Status: Logged in";
-        }
-
-      } else {
-
-        accountMessage.textContent =
-          "Please sign up first or check your details.";
-      }
-    });
-  }
-
-  // 12. DASHBOARD LOGOUT
-
-  const logoutBtn =
-    document.getElementById("logoutBtn");
-
-  if (logoutBtn) {
-
-    logoutBtn.addEventListener("click", function() {
-
-      const dashboardName =
-        document.getElementById("dashboardName");
-
-      const dashboardEmail =
-        document.getElementById("dashboardEmail");
-
-      const dashboardStatus =
-        document.getElementById("dashboardStatus");
-
-      if (dashboardName) {
-        dashboardName.textContent = "Welcome!";
-      }
-
-      if (dashboardEmail) {
-        dashboardEmail.textContent = "Please login first.";
-      }
-
-      if (dashboardStatus) {
-        dashboardStatus.textContent = "Status: Guest";
-      }
-
-      demoAccount = null;
-    });
-  }
-
-  // 13. BOOKING ENQUIRY
-
-  const bookingBtn =
-    document.getElementById("bookingBtn");
-
-  if (bookingBtn) {
-
-    bookingBtn.addEventListener("click", function() {
-
-      const name =
-        document.getElementById("bookingName")?.value.trim();
-
-      const phone =
-        document.getElementById("bookingPhone")?.value.trim();
-
-      const place =
-        document.getElementById("bookingPlace")?.value;
-
-      const date =
-        document.getElementById("bookingDate")?.value;
-
-      const result =
-        document.getElementById("bookingResult");
-
-      if (!result) return;
-
-      if (!name || !phone || !place || !date) {
-        result.textContent =
-          "Please fill in all required fields.";
-        return;
-      }
-
-      result.textContent =
-        "Thank you, " + name +
-        "! Demo enquiry recorded. No actual booking was made.";
-    });
-  }
-
-  // 14. CONTACT FORM
+  // 11. CONTACT FORM
 
   const sendContact =
     document.getElementById("sendContact");
@@ -820,7 +661,7 @@ filterBox.appendChild(searchBtn);
     });
   }
 
-  // 15. MOBILE MENU
+  // 12. MOBILE MENU
   const menuToggle =
     document.getElementById("menuToggle");
 
@@ -841,7 +682,7 @@ filterBox.appendChild(searchBtn);
     });
   }
 
-  // 16. BACK TO TOP
+  // 13. BACK TO TOP
   const backToTop =
     document.getElementById("backToTop");
 
